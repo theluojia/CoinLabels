@@ -2083,5 +2083,20 @@
     "back_background": true,
     "missing_text": [],
     "missing_date": false
+  },
+  {
+    "serial": 140,
+    "id": "JB127",
+    "name": "2027年贺岁（丁未）",
+    "front_page": 3,
+    "front_row": 9,
+    "front_col": 4,
+    "back_page": 4,
+    "back_row": 5,
+    "back_col": 4,
+    "front_background": true,
+    "back_background": true,
+    "missing_text": [],
+    "missing_date": false
   }
 ]

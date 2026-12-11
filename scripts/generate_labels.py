@@ -149,6 +149,11 @@ def geometry(doc):
     return (doc.sections[0]._sectPr.xml,t._tbl.tblGrid.xml,[r._tr.trPr.xml for r in t.rows],[int(c.width) for r in t.rows for c in r.cells])
 def populate(template,output,maker):
     doc=Document(str(template)); before=geometry(doc); t=doc.tables[0]
+    # The template's empty trailing paragraph can spill onto a blank page
+    # before the first explicit page break in Microsoft Word.
+    for p in list(doc.paragraphs):
+        if not len(p._p):
+            p._p.getparent().remove(p._p)
     original=deepcopy(t._tbl)
     capacity=((len(t.rows)+1)//2)*4
     # Suppress printed guide borders and inner padding; keep all grid widths,

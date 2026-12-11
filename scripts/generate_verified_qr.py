@@ -90,8 +90,21 @@ def main() -> None:
     index_items = [item for page in audit["source_indexes"] for item in page["items"]]
     results = []
     size = qr_size()
+    confirmed_path = QR_DIR / "confirmed_pages.json"
+    confirmed = json.loads(confirmed_path.read_text(encoding="utf-8")) if confirmed_path.exists() else {}
     for match in audit["matches"]:
         ident = match["id"]
+        if ident in confirmed:
+            page = confirmed[ident]
+            url = page["url"]
+            assert urlparse(url).scheme == "https" and urlparse(url).netloc == "www.cbpm.cn"
+            assert normalize_title(page["title"]) == normalize_title(match["name"]), ident
+            details = render_and_check(url, QR_DIR / f"{ident}.png", size)
+            results.append({"id": ident, "name": match["name"], "status": "generated",
+                            "url": url, "evidence": page["evidence"],
+                            "verified_date": page["verified_date"], **details})
+            print(f"checked confirmed {ident}: {url}", flush=True)
+            continue
         candidates = match["candidates"]
         method = None
         if len(candidates) == 1:
@@ -120,6 +133,15 @@ def main() -> None:
             print(f"REVIEW {ident}: {match['name']}", flush=True)
     fallback_details = render_and_check(FALLBACK_URL, QR_DIR / "fallback.png", size)
     catalog = json.loads((LABEL / "data" / "catalog.json").read_text(encoding="utf-8"))
+    overrides = json.loads((LABEL / "data" / "overrides.json").read_text(encoding="utf-8"))
+    audited_ids = {item["id"] for item in results}
+    for coin in catalog:
+        ident = coin["id"]
+        if ident not in audited_ids:
+            name = overrides.get(ident, {}).get("front", {}).get("title", ident).replace("\n", "")
+            results.append({"id": ident, "name": name, "status": "needs_manual_review",
+                            "reason": "New catalog entry; dedicated official detail page not yet verified",
+                            "fallback_url": FALLBACK_URL})
     names = {item["id"]: item["name"] for item in results}
     missing = [item["id"] for item in catalog if not (QR_DIR / f"{item['id']}.png").exists()]
     lines = [
@@ -135,9 +157,9 @@ def main() -> None:
     if not missing:
         lines.append("- 无")
     lines += ["", "本清单由 `scripts/generate_verified_qr.py` 根据 `data/catalog.json` 与 `qr/` 中现有 PNG 自动生成。", ""]
-    (QR_DIR / "FALLBACK.md").write_text("\n".join(lines), encoding="utf-8")
+    (QR_DIR / "FALLBACK.md").write_text("\n".join(lines), encoding="utf-8", newline="\n")
     output = QR_DIR / "links.json"
-    output.write_text(json.dumps(results, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    output.write_text(json.dumps(results, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
     generated = [item for item in results if item["status"] == "generated"]
     print(f"{len(generated)}/{len(results)} dedicated QR images; {len(missing)} use fallback; {size} x {size} px; fallback modules={fallback_details['modules']}", flush=True)
 

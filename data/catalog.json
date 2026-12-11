@@ -832,5 +832,11 @@
     "theme": "京剧艺术",
     "diameter_mm": 30.0,
     "serial": 139
+  },
+  {
+    "id": "JB127",
+    "theme": "生肖三轮",
+    "diameter_mm": 28.0,
+    "serial": 140
   }
 ]

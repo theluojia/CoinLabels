@@ -693,5 +693,10 @@
     "id": "JB126",
     "description_font_pt": 5.4,
     "needs_shorter_label_description": false
+  },
+  {
+    "id": "JB127",
+    "description_font_pt": 5.4,
+    "needs_shorter_label_description": false
   }
 ]

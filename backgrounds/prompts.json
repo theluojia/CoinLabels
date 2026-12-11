@@ -184,6 +184,25 @@
       "output": "front/JB116.png",
       "tool": "image_gen",
       "prompt": "Generate a completely new wide Chinese New Year dragon label background from scratch, not a local edit of the failed dragon. Use the marked and clean original coin for the four claw locations; use the prior JB116 and neighboring zodiac art only for warm ivory paper, red-gold/teal palette, fine ornamental style, dragon-scale lantern, lingzhi mushrooms and airy layout. Draw one continuous dragon on the right 40%: head above, body curls down and across the bottom, tail rises on the far right. Exactly four claws, each with a visible continuous limb rooted in the body: raised left claw near lantern; large bottom claw on a stout leg from lower hip; inner-right claw reaching left into the curl on a curved forearm visibly bridging back to the right ascending body across the formerly empty blue-circled gap; smaller outer-right claw branching outward from the same ascending body. No floating wrist or paw, no extra claws, no paw hidden behind head. Keep the left 60% pale and sparse for later text. Follow-up layout cleanup: remove the large lower-left lingzhi cluster at x=850–1070,y=485–720, fading clouds into pale paper so the footer text is clear; preserve the dragon and all four connected limbs. No coin, red boxes, blue marks, text, frame, QR or watermark."
+    },
+    {
+      "id": "JB127",
+      "reference": "../coins/JB127_f.webp; front/JB123.png",
+      "output": "front/JB127.png",
+      "tool": "image_gen",
+      "prompt": "Create a Chinese commemorative coin collector label BACKGROUND for 2027 year of goat, JB127. Image 1 is the authentic coin subject reference ONLY: reproduce its charming colorful pink and ivory young goat with short curled orange-gold horns, two ears, blue eyes, red festive clothing, holding a small orange lantern, playful standing pose over soft auspicious cloud scrolls. Do not render the coin itself. Image 2 is existing label STYLE reference only, not subject. Follow its delicate Chinese gongbi watercolor and fine paper but with pale ivory/blush pink, restrained red and soft gold, avoid yellow-brown cast. Landscape exact 1983 x 793 pixels (2.5:1). All goat and lantern scene inside RIGHT 38% of canvas, complete silhouette, important features 10% away from edges, silhouette fits above bottom 18% reserved for specs. Left 60% nearly empty delicate ivory paper for title, bottom 18% very pale continuous paper for specs. Tiny very pale cloud curls only in upper left and lower left corners. No flowers or unrelated plants because real coin shows clouds. No text, no digits, no Chinese characters (including no 福), no seals, no national emblem, no coin, no QR, no hard border, no separate rectangular blank panel. Festive yet elegant, not 3D. Goat has correct four connected limbs, lantern held naturally, no extra limbs. Preserve distinctive real coin character and palette but interpret in subtle printed watercolor.",
+      "revisions": [
+        {
+          "date": "2026-12-11",
+          "prompt": "Precise composition edit of this existing label background. Preserve EXACT same adorable goat character, lantern, pose, face, limbs, color, scale, paper and watercolor style. Change only vertical placement: translate the entire goat+lantern+cloud cluster on right DOWN by approximately 115 pixels on this 1983x793 canvas. Goat horns should have substantially more clearance from top, feet near y680, decorative cloud tips can reach and bleed off bottom at y793. Also move the small LOWER LEFT cloud ornament DOWN from y590 to y765 so it touches bottom-left corner instead of floating above a blank strip. Keep upper left ornament unchanged. Remove the broad empty band below the art: the right-side clouds and bottom-left corner curls should extend naturally to bottom edge. No new extra subject, no border, no extra limbs, no text, no coins. Maintain left 60% empty for title. Keep bottom area x250..1300 very pale so existing specs overlaid at y675 remain readable. Do not move or invent any text. Exact dimensions 1983x793. No vertical stretching, no enlargement; physically shift existing elements lower and fill vacated area with matching paper.",
+          "tool": "image_gen"
+        },
+        {
+          "date": "2026-12-11",
+          "tool": "image_gen",
+          "prompt": "User correction: center goat and clouds vertically on right and enlarge goat about 6%; raise lower-left clouds to show full curls. Enrich four corners with sparse pale pink-gold clouds and accurate diamond-shaped 福 motifs; keep title and footer readable. Back uses matching pale cloud and 福 corners with central 85% clear. Preserve existing paper, palette and character."
+        }
+      ]
     }
   ],
   "back": [
@@ -263,6 +282,25 @@
       "output": "back/JB28-2.png",
       "tool": "image_gen",
       "prompt": "Recolor only the blue back paper, hills and tiny waterfront skyline to pale blush and muted rose-red matching the new front and JB28-1 back. Keep every silhouette, gold wisp and very pale central text area."
+    },
+    {
+      "id": "JB127",
+      "reference": "front/JB127.png",
+      "output": "back/JB127.png",
+      "tool": "image_gen",
+      "prompt": "Use the attached final FRONT label artwork as the exact style/paper/color reference for its matching BACK. Create landscape 1738 x 905 pixels. Same luminous ivory blush pink handmade paper, very delicate pink and soft gold auspicious Chinese cloud scrolls. Remove goat, body parts and lantern completely. Central 85% of canvas nearly empty softly textured pale ivory blush for two coin images, dense description text and QR code later. Retain subtle distinct flowing cloud curls only at outer upper right/lower right and tiny upper left/lower left corners, 25 percent contrast, no hard border. Must visibly belong to same painting as attached front. No text, no characters, no animal, no coin, no QR, no logos, no rectangle frame. No saturated yellow cast. Full bleed. Keep decoration out of center.",
+      "revisions": [
+        {
+          "date": "2026-12-11",
+          "prompt": "Precise minimal composition edit of attached existing back label background, keep exact 1738x905 pixels. Preserve paper texture, ivory blush pink color, watercolor, upper-left and upper-right clouds UNCHANGED. Move only the LOWER cloud ornaments down: lower-left little cloud should sit at bottom-left with some ornamental tail cropped naturally by bottom edge; lower-right long cloud scroll should move downward approximately 60px and outward toward right so its lowest curls bleed off bottom and right edges, eliminating the empty margin below the decoration. Keep central 85% extremely pale and clear for dense text, two coin pictures and a QR which will be overlaid. Lower-right curls soft and low contrast beneath existing date text. Do not add anything else, no text, no animals, no borders, no logos, no coins. Maintain same overall art, just lower the bottom motifs.",
+          "tool": "image_gen"
+        },
+        {
+          "date": "2026-12-11",
+          "tool": "image_gen",
+          "prompt": "User correction: center goat and clouds vertically on right and enlarge goat about 6%; raise lower-left clouds to show full curls. Enrich four corners with sparse pale pink-gold clouds and accurate diamond-shaped 福 motifs; keep title and footer readable. Back uses matching pale cloud and 福 corners with central 85% clear. Preserve existing paper, palette and character."
+        }
+      ]
     }
   ]
 }

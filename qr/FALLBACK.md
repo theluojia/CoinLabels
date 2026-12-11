@@ -5,6 +5,6 @@
 
 当前暂用 fallback：1 枚。
 
-- `JB120` 海南热带雨林国家公园
+- `JB127` 2027年贺岁（丁未）
 
 本清单由 `scripts/generate_verified_qr.py` 根据 `data/catalog.json` 与 `qr/` 中现有 PNG 自动生成。
